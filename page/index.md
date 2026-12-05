@@ -72,7 +72,7 @@
 - **[Coyote 3 Wireshark dissector](https://github.com/Hackebein/wireshark-dissector-coyote3)**
 - **[VRChat Translations](https://wiki.vrchat.com/wiki/User:Hackebein#VRChat_Wiki)**
 - **[VRChat community testing](https://wiki.vrchat.com/wiki/User:Hackebein#Bug_hunting_and_quality_assurance)**
-- **[My personal avatar](https://wiki.vrchat.com/wiki/User:Hackebein)**
+- **[My personal avatar](/My%20personal%20avatar/)**
 - **Excavator Fishing**
 - **VR Aerial Dance**
 - **VR Pole Dance**
