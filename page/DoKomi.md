@@ -10,6 +10,12 @@ Support was needed on information points and i jumped in (2016). Soaring attenda
 
 I started pivoted food logistics lead (2025). I coordinate with our internal organization to improve and support our Volunteers better. Healthy, well-fed volunteers are happy volunteers. New KPI unlocked.
 
-## Why I stay
+## Retro Wave Arcade
+
+Paul and I wanted the arcade cabinets to work as kiosks. Each cabinet ran RetroArch in kiosk mode and connected to the server. We wanted to use whatever boards we could get working, from Raspberry Pi 2, 3 and 4 to Banana Pi. We also planned to use a Banana Router to carry traffic between the cabinets and the server.
+
+The longer we did this, the harder it got to find up-to-date Linux images for the less common boards. That's where [Buildroot](https://buildroot.org/) came in. We kept one basic Linux setup for the kiosk and built a version for each board we supported. That gave us somewhere to make a fix once and carry it across the cabinets.
+
+## What I love about it
 
 I'm myself not an otaku but the Team spirit is awesome. Which keeps volunteers like me grinding happily through 14h+ shifts. DoKomi has grown from 12k guests in 2013 to 215k in 2025, yet it still feels like the same friendly environment where Andi brought me into 13 years ago. No year is the same, it's always different.

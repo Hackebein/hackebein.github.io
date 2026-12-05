@@ -112,7 +112,7 @@
 <!-- Past projects -->
 
 - ![Arcade cabinets at the Retro Wave Arcade exhibition](/public/project-cards/retro-wave-arcade.jpg)
-  **[Retro Wave Arcade](/DoKomi/#experience)**<span class="past-project" role="img" aria-label="Past involvement" title="Past involvement"></span>
+  **[Retro Wave Arcade](/DoKomi/#retro-wave-arcade)**<span class="past-project" role="img" aria-label="Past involvement" title="Past involvement"></span>
 
   Arcade software and networking for DoKomi.
 
