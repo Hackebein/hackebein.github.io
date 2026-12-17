@@ -48,7 +48,7 @@
 - ![Search filters and results in VRChat Feedback Search](/public/project-cards/feedback-search.png)
   **[VRChat Feedback Search](https://vrchat-canny.hackebein.dev/)**
 
-  Search and follow posts from the VRChat feedback boards.
+  Search and follow posts from the VRChat feedback boards. [About the project](/VRChat%20Feedback%20Search/)
 
 - ![The OSC documentation on the VRChat Wiki](/public/project-cards/vrchat-wiki.png)
   **[VRChat Wiki](https://wiki.vrchat.com/wiki/User:Hackebein#VRChat_Wiki)**
