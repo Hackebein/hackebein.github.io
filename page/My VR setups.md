@@ -42,7 +42,8 @@ I switched from FrameMover back to [OVR Advanced Settings](https://github.com/Op
 - **PC**
   - Steam and SteamVR handle the PC side of the stream.
   - VRChat receives the eye and mouth tracking over native OSC.
-  - [openhouse](https://github.com/YusufOzmen01/openhouse) drives my Lighthouse gear. I use the headset-mounted Tundra as the reference for aligning it to the Frame.
+  - [openhouse](https://github.com/YusufOzmen01/openhouse) drives my Lighthouse gear.
+  - [CalciumTray](https://github.com/Hackebein/CalciumTray), my fork of [Calcium](https://github.com/PiMaker/Calcium), keeps the Frame and my Lighthouse gear aligned using the headset-mounted Tundra Tracker.
 
 ### Rating
 
