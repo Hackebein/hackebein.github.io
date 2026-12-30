@@ -1,0 +1,27 @@
+Tundra Tracker mount V3 for Steam Frame
+Lars Olzem (Hackebein), December 2026
+https://hackebein.de/My%20VR%20setups/
+
+I adapted Nadzyomo's V3.2 Colour Passthrough clip, repaired the joint
+above the hinge and added the angled Tundra base, cable openings,
+recessed screw supports and four PCB catches. I left out the extension.
+
+Original mount
+Nadzyomo - Steam Frame FT Mount W/ Arcturus Vision
+https://www.printables.com/model/1855280-steam-frame-ft-mount-w-arcturus-vision
+sfmountv32-colour-passthrough.stl
+
+Earlier designs credited by Nadzyomo
+Chell Dickson - Facial Tracker for Steam Frame
+https://www.printables.com/model/1856332-facial-tracker-for-steam-frame
+MlNT - Go Pro / Clone Mount
+https://www.thingiverse.com/thing:2349957
+
+The original mount and this remix are shared under Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+Keep these credits and describe any further changes when sharing the mount.
+
+The assembly illustration uses the Tundra Labs Tracker Developer Model v21.
+https://tundra-labs.com/products/tundra-tracker-io-expansion-board
+The STL contains only the printed base.

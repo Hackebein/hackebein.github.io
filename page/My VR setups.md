@@ -1,8 +1,62 @@
 The headsets I've used over the years, from the Vive Pro to the Steam Frame I use today.
 
-I run [Object Tracking](/Object%20Tracking/) on my PC to bring my props into VRChat and line up the virtual space with my physical room. It feels more immersive when I can reach for something in VR and it's there in my room too.
+I run [Object Tracking](/Object%20Tracking/) on my PC to bring props like [my aerial hoop](#aerial-hoop) into VRChat and line up the virtual space with my physical room. It feels more immersive when I can reach for something in VR and it's there in my room too.
 
 <style>
+.view .tundra-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-block: 1.5rem;
+}
+.view .tundra-gallery img { aspect-ratio: 5 / 4; object-fit: contain; }
+.view :is(.tundra-gallery, .hoop-setup) figure > a { display: block; }
+.view :is(.tundra-gallery, .hoop-setup) figcaption {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: .5rem;
+  gap: .375rem;
+}
+.view .signal figcaption a {
+  display: inline-grid;
+  place-items: center;
+  min-height: 2.75rem;
+  text-decoration: underline;
+}
+.view .signal figcaption a[download] { width: 19ch; }
+.view .tundra-gallery .mount-download {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+}
+.view .mount-download a[download] { grid-column: 2; }
+.view .signal .mount-source { justify-self: start; color: var(--site-quiet); }
+.view .signal .mount-source:is(:hover, :focus-visible) { color: white; }
+@media screen and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+  .view .tundra-gallery figure:not(:hover):not(:focus-within) .mount-source {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+.view .hoop-setup {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.1fr;
+  gap: 1.5rem;
+  align-items: center;
+  margin-block: 1rem 2rem;
+}
+.view .hoop-copy { grid-column: 1 / 3; color: #dedede; }
+.view .hoop-photo { grid-area: 1 / 3 / 3 / 4; }
+.view .hoop-copy a { text-decoration: underline; }
+@media (max-width: 46rem) {
+  .view .hoop-setup { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem .75rem; }
+  .view .hoop-photo { grid-area: auto / 1 / auto / 3; width: min(100%, 20rem); justify-self: center; }
+}
+@media (max-width: 40rem) {
+  .view .tundra-gallery { grid-template-columns: 1fr; }
+  .view .tundra-gallery img { max-height: 15rem; }
+}
 .vr-rating-stars {
   color: var(--site-quiet, #939393);
   letter-spacing: .08em;
@@ -19,17 +73,27 @@ I run [Object Tracking](/Object%20Tracking/) on my PC to bring my props into VRC
 
 I stream VRChat from my PC to the Frame and use the [Arcturus Vision Camera](https://arcturus.vision/) for stereo color passthrough. My Babble mouth tracker plugs into a Seminer splitter with a 60 cm USB-C cable. The Frame takes the wired MIPI camera feed over USB and handles the mouth tracking. <a href="https://www.amazon.de/dp/B0DCBNGXKG" rel="nofollow noreferrer">USB-C splitter I use</a>
 
-The eye and face tracking are more than good enough for me in VRChat.
-
-I'm also building a [PCIe USB hub for the Steam Frame](/Steam%20Frame%20PCIe%20USB%20hub/).
-
 ### Unicorn setup
 
-I'm back in unicorn mode. A Tundra Tracker sits above the Arcturus camera and moves with the headset, giving me a Lighthouse reference to line up the two tracking spaces.
+I'm back in unicorn mode. A Tundra Tracker sits on top of my Steam Frame so I can line up the headset's tracking space with Lighthouse.
 
-I printed a mount that doubles as the Tundra's bottom cover and fits its two existing screw holes. It keeps the Babble camera mount underneath. I started from [Nadzyomo's Steam Frame mount](https://www.printables.com/model/1855280-steam-frame-ft-mount-w-arcturus-vision).
+The mount I printed replaces the Tundra's base plate and screws straight into the tracker. My Babble camera still attaches underneath.
 
-I'm designing a PCB to fit under that cover. The idea is to charge the Tundra from the Frame's USB connection while passing power and data through to the Babble camera. The mount is on my headset. The board is still in development.
+I want to charge the Tundra without running another cable to my headset. I designed a small PCB that fits inside the base and taps into the USB power line between the Frame and my Babble camera. The tracker can only charge this way when both are plugged in. I've ordered the first boards and still need to test them.
+
+<div class="tundra-gallery wide-media">
+  <figure class="signal">
+    <a href="tundra-assembly.webp"><img src="tundra-assembly.webp" alt="Exploded view of the printed cover, the board and the Tundra Tracker." width="1960" height="1620" loading="lazy"></a>
+    <figcaption class="mount-download">
+      <a href="tundra-mount-v3.stl" download>Download V3 STL</a>
+      <a class="mount-source" href="mount-source.txt" aria-label="Mount source and licence" title="Mount source and licence">Source</a>
+    </figcaption>
+  </figure>
+  <figure class="signal">
+    <a href="tundra-charging-board.webp"><img src="tundra-charging-board.webp" alt="The component side of the Tundra PCB with two USB-C sockets and a ribbon cable connector between them." width="1432" height="1120" loading="lazy"></a>
+    <figcaption>My first PCB for charging the Tundra</figcaption>
+  </figure>
+</div>
 
 ### Software
 
@@ -42,8 +106,11 @@ I switched from FrameMover back to [OVR Advanced Settings](https://github.com/Op
 - **PC**
   - Steam and SteamVR handle the PC side of the stream.
   - VRChat receives the eye and mouth tracking over native OSC.
-  - [openhouse](https://github.com/YusufOzmen01/openhouse) drives my Lighthouse gear.
+  - I use [OpenHouse](https://github.com/YusufOzmen01/openhouse) for Lighthouse tracking in SteamVR.
   - [CalciumTray](https://github.com/Hackebein/CalciumTray), my fork of [Calcium](https://github.com/PiMaker/Calcium), keeps the Frame and my Lighthouse gear aligned using the headset-mounted Tundra Tracker.
+- **Trackers and dongles**
+  - My two <a href="https://www.aliexpress.com/item/1005004673179004.html" rel="nofollow noreferrer">Holyiot 21017 USB dongles</a> give me 20 pairing slots for my VIVE Trackers (2.0 and 3.0) and Tundra Trackers.
+  - I run [Borealis](https://github.com/Nyabsi/Borealis) with the [Aurora](https://github.com/Nyabsi/Aurora) FPGA patch on my VIVE Tracker 3.0s and Tundras.
 
 ### Rating
 
@@ -52,7 +119,7 @@ I switched from FrameMover back to [OVR Advanced Settings](https://github.com/Op
 | Picture and lenses | <span class="vr-rating-stars" aria-hidden="true"><strong>★★★★</strong>☆</span> 4/5 |
 | Comfort | <span class="vr-rating-stars" aria-hidden="true"><strong>★★★★</strong>☆</span> 4/5 |
 | Tracking and controllers | <span class="vr-rating-stars" aria-hidden="true"><strong>★★★★★</strong></span> 5/5 |
-| Eye and face tracking | <span class="vr-rating-stars" aria-hidden="true"><strong>★★★★★</strong></span> 5/5 |
+| Eye and face tracking | <span class="vr-rating-stars" aria-hidden="true"><strong>★★★★</strong>☆</span> 4/5 |
 | Audio and microphone | <span class="vr-rating-stars" aria-hidden="true"><strong>★★★★</strong>☆</span> 4/5 |
 | PC connection | <span class="vr-rating-stars" aria-hidden="true"><strong>★★★★★</strong></span> 5/5 |
 | Ease of setup | <span class="vr-rating-stars" aria-hidden="true"><strong>★★★★</strong>☆</span> 4/5 |
@@ -70,12 +137,6 @@ The [Steam Frame Ergonomic Accessories Kit](https://store.steampowered.com/app/4
 #### Packet loss on 6 GHz
 
 I had my router's 6 GHz band on a separate network from 2.4 and 5 GHz. With that setup I saw more than 60% packet loss on the Frame. I ran into trouble with the separate 6 GHz adapter too, while my Vive setup behaved normally. I could hear my friends' voices echo. I suspect the echo was related to the packet loss, but I haven't pinned down the cause.
-
-#### When eye tracking froze
-
-I've had eye tracking freeze while my mouth still moved. SteamVR's log on the Frame, `~/.steam/steam/logs/eyetracking.txt`, showed `Failed to upload weights to cDSP: 1`.
-
-The last time I logged it was 14 November 2026, on SteamOS 0.4.5, SteamVR 2.18.2 and Babble Frame Runtime 1.3.
 
 #### Getting OSC to run on the Frame
 
@@ -181,3 +242,26 @@ The face scan got my IPD wrong, so the Bigscreen Beyond's lenses didn't line up 
 I bought this headset ahead of nofio. After trying the Bigscreen Beyond, I spent about ten hours using this one. The view through the lenses looked low-res to me, and I kept running into technical issues.
 
 I didn't know my actual IPD at the time. The lenses couldn't move quite as far apart as they could on my other headsets, so this was the hardest one to line up with my eyes. The parts I'd bought for DIY eye and face tracking stayed unused.
+
+## Aerial hoop
+
+<div class="hoop-setup wide-media">
+<div class="hoop-copy">
+
+When I give my hoop a spin and let go, it keeps spinning in VRChat too. [Object Tracking](/Object%20Tracking/#2023-the-aerial-hoop) gets the hoop's position and rotation from the Tundra Tracker at the top.
+
+I designed both clips to fit the 34 mm tubing on my X-Pole Sport hoop. The VIVE Tracker uses its ¼″ screw mount. For the Tundra, I reuse the two base plate screws.
+
+</div>
+<figure class="signal hoop-photo">
+  <a href="hoop-tracker.jpg"><img src="hoop-tracker.jpg" alt="My Tundra Tracker clipped to the black hoop just below the suspension point with a blue printed mount." width="3472" height="4624" loading="lazy"></a>
+</figure>
+<figure class="signal">
+  <a href="hoop-tundra.webp"><img src="hoop-tundra.webp" alt="Blue hoop clip for the Tundra Tracker's two base plate screws." width="1728" height="1440" loading="lazy"></a>
+  <figcaption><a href="x-pole-hoop-tundra.stl" download>Download Tundra STL</a></figcaption>
+</figure>
+<figure class="signal">
+  <a href="hoop-vive.webp"><img src="hoop-vive.webp" alt="Blue hoop clip for the VIVE Tracker's ¼″ screw mount." width="1728" height="1440" loading="lazy"></a>
+  <figcaption><a href="x-pole-hoop-vive.stl" download>Download VIVE STL</a></figcaption>
+</figure>
+</div>
